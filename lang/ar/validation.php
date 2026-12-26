@@ -1,0 +1,46 @@
+<?php
+
+return [
+    'accepted' => 'يجب قبول :attribute.',
+    'after_or_equal' => ':attribute يجب أن يكون بعد أو يساوي :date.',
+    'array' => ':attribute يجب أن يكون مصفوفة.',
+    'between' => [
+        'numeric' => ':attribute يجب أن يكون بين :min و :max.',
+        'string' => ':attribute يجب أن يكون بين :min و :max حرف.',
+        'array' => ':attribute يجب أن يحتوي بين :min و :max عنصر.',
+    ],
+    'boolean' => ':attribute يجب أن يكون صح أو خطأ.',
+    'confirmed' => 'تأكيد :attribute غير متطابق.',
+    'date' => ':attribute ليس تاريخاً صحيحاً.',
+    'date_format' => ':attribute لا يطابق الصيغة :format.',
+    'email' => ':attribute يجب أن يكون بريداً إلكترونياً صحيحاً.',
+    'enum' => ':attribute المختار غير صالح.',
+    'exists' => ':attribute المختار غير موجود.',
+    'in' => ':attribute المختار غير صالح.',
+    'integer' => ':attribute يجب أن يكون رقماً صحيحاً.',
+    'max' => [
+        'numeric' => ':attribute يجب ألا يزيد عن :max.',
+        'string' => ':attribute يجب ألا يزيد عن :max حرف.',
+        'array' => ':attribute يجب ألا يحتوي أكثر من :max عنصر.',
+    ],
+    'min' => [
+        'numeric' => ':attribute يجب أن يكون :min على الأقل.',
+        'string' => ':attribute يجب أن يكون :min حروف على الأقل.',
+        'array' => ':attribute يجب أن يحتوي :min عنصر على الأقل.',
+    ],
+    'numeric' => ':attribute يجب أن يكون رقماً.',
+    'password' => [
+        'letters' => ':attribute يجب أن يحتوي على حرف واحد على الأقل.',
+        'mixed' => ':attribute يجب أن يحتوي على حرف كبير وحرف صغير.',
+        'numbers' => ':attribute يجب أن يحتوي على رقم واحد على الأقل.',
+        'symbols' => ':attribute يجب أن يحتوي على رمز واحد على الأقل.',
+        'uncompromised' => ':attribute ظهر في تسريب بيانات. اختر كلمة مرور أخرى.',
+    ],
+    'present' => 'حقل :attribute مطلوب.',
+    'regex' => 'صيغة :attribute غير صحيحة.',
+    'required' => 'حقل :attribute مطلوب.',
+    'string' => ':attribute يجب أن يكون نصاً.',
+    'unique' => ':attribute مستخدم من قبل.',
+    'uuid' => ':attribute يجب أن يكون UUID صحيحاً.',
+    'attributes' => [],
+];
