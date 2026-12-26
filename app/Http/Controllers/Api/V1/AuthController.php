@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Api\V1\ChangePasswordRequest;
 use App\Http\Requests\Api\V1\LoginRequest;
 use App\Http\Requests\Api\V1\RegisterRequest;
+use App\Http\Requests\Api\V1\UpdateProfileRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\SubscriptionService;
@@ -72,6 +74,30 @@ class AuthController extends Controller
             'user' => UserResource::make($user)->resolve($request),
             'subscription' => $this->subscriptions->status($user),
         ]);
+    }
+
+    public function updateProfile(UpdateProfileRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        try {
+            $user->update($request->safe()->only(['name', 'email', 'phone', 'gender']));
+        } catch (UniqueConstraintViolationException) {
+            return ApiResponse::error('الإيميل أو رقم الموبايل ده مستخدم في حساب تاني.', 422, code: 'already_registered');
+        }
+
+        return ApiResponse::success(['user' => UserResource::make($user)->resolve($request)], 'اتحفظت بياناتك');
+    }
+
+    /** Changes the password and signs out every other device; this one stays logged in. */
+    public function changePassword(ChangePasswordRequest $request): JsonResponse
+    {
+        $user = $request->user();
+        $user->update(['password' => $request->input('password')]);
+
+        $current = $user->currentAccessToken();
+        $user->tokens()->when($current?->id, fn ($q, $id) => $q->whereKeyNot($id))->delete();
+
+        return ApiResponse::success(null, 'اتغيّرت كلمة السر، وخرّجنا أي جهاز تاني كان داخل بحسابك');
     }
 
     private function authPayload(User $user, ?string $device): array
